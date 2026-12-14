@@ -1,1 +1,86 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Fees - Boke Gudo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>BOKE GUDO</h2>
+    <p>School Management</p>
+    <a href="index.html">Dashboard</a>
+    <a href="students.html">Students</a>
+    <a href="fees.html">Registration Fees</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="results.html">Examination Results</a>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Registration Fee Management</h1>
+        <p>Boke Gudo Secondary School</p>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Registration Fee</h3>
+            <h2>600 ETB</h2>
+        </div>
+        <div class="card">
+            <h3>Payment Methods</h3>
+            <h2>Cash / Digital</h2>
+        </div>
+    </section>
+
+    <section class="welcome">
+        <h2>Record Student Payment</h2>
+
+        <form id="paymentForm">
+
+            <label>Student ID</label>
+            <input type="text" id="feeStudentId"
+                   placeholder="Enter student ID" required>
+
+            <label>Amount Paid (ETB)</label>
+            <input type="number" id="amountPaid"
+                   min="0.01" max="600"
+                   placeholder="Enter amount" step="0.01" required>
+
+            <label>Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="">Select method</option>
+                <option>Cash</option>
+                <option>Digital Payment</option>
+            </select>
+
+            <button type="submit">Record Payment</button>
+        </form>
+
+        <h2 style="margin-top:30px;">Payment Records</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentRecords"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="fees.js"></script>
+</body>
+</html>
+
+HTML
