@@ -1,1 +1,52 @@
 
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management - Boke Gudo School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boke Gudo Secondary High School</h1>
+    <p>Teacher Management System</p>
+</header>
+
+<main class="registration">
+    <h2>Register New Teacher</h2>
+
+    <form id="teacherForm">
+
+        <label>Teacher ID</label>
+        <input type="text" id="teacherId" required>
+
+        <label>Full Name</label>
+        <input type="text" id="teacherName" required>
+
+        <label>Gender</label>
+        <select id="teacherGender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <label>Subject</label>
+        <input type="text" id="subject" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="teacherPhone" required>
+
+        <button type="submit">Register Teacher</button>
+
+    </form>
+
+    <p id="teacherMessage"></p>
+</main>
+
+<script src="teachers.js"></script>
+</body>
+</html>
