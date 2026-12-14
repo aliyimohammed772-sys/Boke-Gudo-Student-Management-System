@@ -2,7 +2,67 @@ JavaScript
 
 const resultForm = document.getElementById("resultForm");
 
+if (resultForm) {JavaScript
+
+const resultForm = document.getElementById("resultForm");
+
 if (resultForm) {
+    resultForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const studentId = document.getElementById(
+            "resultStudentId"
+        ).value.trim();
+
+        const students = JSON.parse(
+            localStorage.getItem("students")
+        ) || [];
+
+        const student = students.find(
+            s => s.id === studentId
+        );
+
+        const message = document.getElementById("resultMessage");
+
+        if (!student) {
+            message.textContent = "Student ID not found!";
+            return;
+        }
+
+        const score = Number(
+            document.getElementById("resultScore").value
+        );
+
+        if (!Number.isFinite(score) || score < 0 || score > 100) {
+            message.textContent = "Enter a score from 0 to 100.";
+            return;
+        }
+
+        const result = {
+            studentId: student.id,
+            studentName: student.name,
+            subject: document.getElementById("resultSubject").value,
+            exam: document.getElementById("examType").value,
+            score: score
+        };
+
+        let results = JSON.parse(
+            localStorage.getItem("results")
+        ) || [];
+
+        results.push(result);
+
+        localStorage.setItem(
+            "results",
+            JSON.stringify(results)
+        );
+
+        message.textContent = "Result saved successfully!";
+
+        resultForm.reset();
+    });
+}
+
 
     const records = document.getElementById("resultRecords");
 
