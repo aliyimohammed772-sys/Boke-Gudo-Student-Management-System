@@ -1,1 +1,40 @@
+HTML
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Report - Boke Gudo School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boke Gudo Secondary High School</h1>
+    <h2>Attendance Report</h2>
+</header>
+
+<main class="registration">
+
+    <input type="text" id="searchAttendance"
+        placeholder="Search by student name or ID">
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="attendanceTable"></tbody>
+    </table>
+
+</main>
+
+<script src="attendance-report.js"></script>
+</body>
+</html>
