@@ -1,1 +1,75 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Reports - Boke Gudo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>BOKE GUDO</h2>
+    <p>School Management</p>
+    <a href="index.html">Dashboard</a>
+    <a href="students.html">Students</a>
+    <a href="fees.html">Registration Fees</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="results.html">Examination Results</a>
+    <a href="reports.html">Reports</a>
+</div>
+
+<div class="main">
+    <header>
+        <h1>School Reports</h1>
+        <p>Boke Gudo Secondary School</p>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Collected</h3>
+            <h2 id="totalCollected">0 ETB</h2>
+        </div>
+
+        <div class="card">
+            <h3>Outstanding Fees</h3>
+            <h2 id="totalBalance">0 ETB</h2>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Records</h3>
+            <h2 id="totalAttendance">0</h2>
+        </div>
+    </section>
+
+    <section class="welcome">
+        <h2>Student Registration Report</h2>
+        <button onclick="printReport()">Print Report</button>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Grade</th>
+                        <th>Section</th>
+                    </tr>
+                </thead>
+                <tbody id="studentReport"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="reports.js"></script>
+</body>
+</html>
+
+HTML
