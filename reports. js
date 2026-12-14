@@ -1,1 +1,57 @@
 
+JavaScript
+
+const students = JSON.parse(
+    localStorage.getItem("students") || "[]"
+);
+
+const payments = JSON.parse(
+    localStorage.getItem("schoolPayments") || "[]"
+);
+
+const attendance = JSON.parse(
+    localStorage.getItem("schoolAttendance") || "[]"
+);
+
+document.getElementById("totalStudents").textContent =
+    students.length;
+
+const collected = payments.reduce(
+    (sum, payment) => sum + payment.paid, 0
+);
+
+const balance = payments.reduce(
+    (sum, payment) => sum + payment.balance, 0
+);
+
+document.getElementById("totalCollected").textContent =
+    collected + " ETB";
+
+document.getElementById("totalBalance").textContent =
+    balance + " ETB";
+
+document.getElementById("totalAttendance").textContent =
+    attendance.length;
+
+const report = document.getElementById("studentReport");
+
+students.forEach(student => {
+    const row = document.createElement("tr");
+
+    [
+        student.id,
+        student.name,
+        student.grade,
+        student.section
+    ].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    report.appendChild(row);
+});
+
+function printReport() {
+    window.print();
+}
