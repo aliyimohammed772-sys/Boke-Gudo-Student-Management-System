@@ -1,1 +1,77 @@
+JavaScript
+
+const attendanceForm = document.getElementById("attendanceForm");
+
+if (attendanceForm) {
+    const records = document.getElementById("attendanceRecords");
+
+    let attendance = JSON.parse(
+        localStorage.getItem("schoolAttendance") || "[]"
+    );
+
+    function displayAttendance() {
+        records.innerHTML = "";
+
+        attendance.forEach(record => {
+            const row = document.createElement("tr");
+
+            const idCell = document.createElement("td");
+            idCell.textContent = record.studentId;
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = record.date;
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = record.status;
+
+            row.append(idCell, dateCell, statusCell);
+            records.appendChild(row);
+        });
+    }
+
+    attendanceForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const studentId = document.getElementById("attendanceId").value.trim();
+        const date = document.getElementById("attendanceDate").value;
+        const status = document.getElementById("attendanceStatus").value;
+
+        const students = JSON.parse(
+            localStorage.getItem("students") || "[]"
+        );
+
+        const student = students.find(
+            s => s.id.toLowerCase() === studentId.toLowerCase()
+        );
+
+        if (!student) {
+            alert("Student not found. Register the student first.");
+            return;
+        }
+
+        const exists = attendance.some(
+            a => a.studentId.toLowerCase() === studentId.toLowerCase()
+                && a.date === date
+        );
+
+        if (exists) {
+            alert("Attendance already recorded for this date.");
+            return;
+        }
+
+        attendance.push({ studentId, date, status });
+
+        localStorage.setItem(
+            "schoolAttendance",
+            JSON.stringify(attendance)
+        );
+
+        alert("Attendance saved successfully!");
+
+        attendanceForm.reset();
+        displayAttendance();
+    });
+
+    displayAttendance();
+}
 
