@@ -64,3 +64,4 @@ if (dashboardTeachers) {
 
     dashboardTeachers.textContent = teachers.length;
 }
+
