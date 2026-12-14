@@ -45,6 +45,55 @@
                 <option>Final Examination</option>
                 <option>Quiz</option>
             </select>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Results - Boke Gudo School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boke Gudo Secondary High School</h1>
+    <h2>Examination Results Management</h2>
+</header>
+
+<main class="registration">
+    <h2>Record Student Results</h2>
+
+    <form id="resultForm">
+
+        <label>Student ID</label>
+        <input type="text" id="resultStudentId" required>
+
+        <label>Subject</label>
+        <input type="text" id="resultSubject" required>
+
+        <label>Examination Type</label>
+        <select id="examType" required>
+            <option value="">Select Exam</option>
+            <option>Mid Exam</option>
+            <option>Final Exam</option>
+            <option>Quiz</option>
+        </select>
+
+        <label>Score (out of 100)</label>
+        <input type="number" id="resultScore"
+               min="0" max="100" required>
+
+        <button type="submit">Save Result</button>
+    </form>
+
+    <p id="resultMessage"></p>
+</main>
+
+<script src="results.js"></script>
+</body>
+</html>
+
+HTML
 
             <label>Marks (0-100)</label>
             <input type="number" id="marks"
