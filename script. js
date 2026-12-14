@@ -1,1 +1,43 @@
 
+JavaScript
+
+const studentForm = document.getElementById("studentForm");
+
+if (studentForm) {
+    studentForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const student = {
+            id: document.getElementById("studentId").value.trim(),
+            name: document.getElementById("fullName").value.trim(),
+            gender: document.getElementById("gender").value,
+            grade: document.getElementById("grade").value,
+            section: document.getElementById("section").value.trim(),
+            phone: document.getElementById("phone").value.trim()
+        };
+
+        let students = JSON.parse(
+            localStorage.getItem("students") || "[]"
+        );
+
+        const exists = students.some(
+            s => s.id.toLowerCase() === student.id.toLowerCase()
+        );
+
+        if (exists) {
+            alert("This Student ID already exists!");
+            return;
+        }
+
+        students.push(student);
+
+        localStorage.setItem(
+            "students",
+            JSON.stringify(students)
+        );
+
+        alert("Student registered successfully!");
+
+        studentForm.reset();
+    });
+}
