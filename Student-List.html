@@ -1,1 +1,41 @@
 
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List - Boke Gudo School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boke Gudo Secondary High School</h1>
+    <h2>Registered Students</h2>
+</header>
+
+<main class="registration">
+    <input type="text" id="searchStudent"
+        placeholder="Search by student name or ID">
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Grade</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+</main>
+
+<script src="student-list.js"></script>
+</body>
+</html>
