@@ -1,4 +1,3 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,56 +7,58 @@ HTML
     <title>Boke Gudo School Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>HTML
 
-<nav class="main-nav">
-    <a href="index.html">Dashboard</a>
-    <a href="students.html">Register Student</a>
-    <a href="student-list.html">Student List</a>
-    <a href="teachers.html">Register Teacher</a>
-    <a href="teacher-list.html">Teacher List</a>
-    <a href="attendance.html">Attendance</a>
-    <a href="attendance-report.html">Attendance Report</a>
-</nav>
-
+<body>
 
 <div class="sidebar">
     <h2>BOKE GUDO</h2>
     <p>School Management</p>
 
     <a href="index.html">Dashboard</a>
-    <a href="students.html">Students</a>
+    <a href="students.html">Register Student</a>
+    <a href="student-list.html">Student List</a>
+    <a href="teachers.html">Register Teacher</a>
+    <a href="teacher-list.html">Teacher List</a>
     <a href="fees.html">Registration Fees</a>
     <a href="attendance.html">Attendance</a>
+    <a href="attendance-report.html">Attendance Report</a>
     <a href="results.html">Examination Results</a>
 </div>
 
 <div class="main">
+
     <header>
         <h1>School Dashboard</h1>
         <p>Welcome to Boke Gudo Secondary School</p>
     </header>
 
     <section class="cards">
+
         <div class="card">
             <h3>Total Students</h3>
-            <h2>0</h2>
+            <h2 id="totalStudents">0</h2>
         </div>
 
         <div class="card">
             <h3>Total Teachers</h3>
-            <h2>0</h2>
+            <h2 id="totalTeachers">0</h2>
         </div>
 
         <div class="card">
             <h3>Registration Fee</h3>
-            <h2>500 ETB</h2>
+            <h2>600 ETB</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Fees</h3>
+            <h2 id="totalFees">0 ETB</h2>
         </div>
 
         <div class="card">
             <h3>Grades</h3>
             <h2>9 - 12</h2>
         </div>
+
     </section>
 
     <section class="welcome">
@@ -72,31 +73,13 @@ HTML
     <footer>
         <p>© 2026 Boke Gudo Secondary School</p>
     </footer>
+
 </div>
 
-</body>HTML<section class="dashboard">
-    <h2>School Dashboard</h2>
-
-    <div class="stats-container">
-
-        <div class="stat-card">
-            <h3>Total Students</h3>
-            <p id="totalStudents">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Total Teachers</h3>
-            <p id="totalTeachers">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Total Fees</h3>
-            <p id="totalFees">0 ETB</p>
-        </div>
-
-    </div>
-</section>
-HTML
 <script src="dashboard.js"></script>
+
+</body>
 </html>
+
+HTML
 
