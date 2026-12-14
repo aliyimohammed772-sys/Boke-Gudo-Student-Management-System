@@ -41,3 +41,26 @@ if (studentForm) {
         studentForm.reset();
     });
 }
+JavaScript
+
+const dashboardStudents =
+    document.getElementById("totalStudents");
+
+if (dashboardStudents) {
+    const students = JSON.parse(
+        localStorage.getItem("students") || "[]"
+    );
+
+    dashboardStudents.textContent = students.length;
+}
+
+const dashboardTeachers =
+    document.getElementById("totalTeachers");
+
+if (dashboardTeachers) {
+    const teachers = JSON.parse(
+        localStorage.getItem("teachers") || "[]"
+    );
+
+    dashboardTeachers.textContent = teachers.length;
+}
