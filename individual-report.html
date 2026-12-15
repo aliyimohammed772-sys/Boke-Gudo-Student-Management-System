@@ -1,1 +1,263 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Individual Student Report Card</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    background: #123c78;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+h2 {
+    color: #123c78;
+}
+
+input {
+    padding: 12px;
+    width: 65%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 18px;
+    background: #1761b0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #dce9fa;
+    color: #123c78;
+}
+
+.info p {
+    margin: 10px 0;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .search, .buttons, .back {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="back" href="student-report.html">
+← Back to Student Reports
+</a>
+
+<header>
+<h1>Boke Gudo Secondary High School</h1>
+<h2 style="color:white;">Individual Student Report Card</h2>
+<p>Academic Performance Record</p>
+</header>
+
+<div class="card search">
+<h2>Find Student</h2>
+
+<input type="text" id="studentID"
+placeholder="Enter Student ID">
+
+<button onclick="generateReport()">Generate Report</button>
+<p id="message"></p>
+</div>
+
+<div class="card" id="reportCard" style="display:none;">
+
+<h2>Student Information</h2>
+
+<div class="info">
+<p><strong>Student ID:</strong> <span id="id"></span></p>
+<p><strong>Student Name:</strong> <span id="name"></span></p>
+<p><strong>Class:</strong> <span id="grade"></span></p>
+<p><strong>Gender:</strong> <span id="gender"></span></p>
+</div>
+
+<h2>Academic Results</h2>
+
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Examination</th>
+<th>Marks</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody id="marksTable"></tbody>
+</table>
+</div>
+
+<div class="info">
+<p><strong>Total Marks:</strong> <span id="total"></span></p>
+<p><strong>Average:</strong> <span id="average"></span></p>
+<p><strong>Overall Grade:</strong> <span id="overallGrade"></span></p>
+<p><strong>Academic Status:</strong> <span id="status"></span></p>
+</div>
+
+<div class="buttons">
+<button onclick="window.print()">Print Report Card</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function getGrade(mark) {
+    if (mark >= 90) return "A+";
+    if (mark >= 80) return "A";
+    if (mark >= 70) return "B";
+    if (mark >= 60) return "C";
+    if (mark >= 50) return "D";
+    return "F";
+}
+
+function generateReport() {
+
+    const studentID = document.getElementById(
+        "studentID"
+    ).value.trim();
+
+    const students = JSON.parse(
+        localStorage.getItem("students") || "[]"
+    );
+
+    const results = JSON.parse(
+        localStorage.getItem("results") || "[]"
+    );
+
+    const student = students.find(s =>
+        String(s.id).toLowerCase() ===
+        studentID.toLowerCase()
+    );
+
+    const message = document.getElementById("message");
+    const report = document.getElementById("reportCard");
+
+    if (!student) {
+        message.textContent = "Student not found!";
+        report.style.display = "none";
+        return;
+    }
+
+    const studentResults = results.filter(r =>
+        String(r.studentId).toLowerCase() ===
+        String(student.id).toLowerCase()
+    );
+
+    if (studentResults.length === 0) {
+        message.textContent = "No examination results found!";
+        report.style.display = "none";
+        return;
+    }
+
+    document.getElementById("id").textContent = student.id;
+    document.getElementById("name").textContent = student.name;
+    document.getElementById("grade").textContent = student.grade || "-";
+    document.getElementById("gender").textContent = student.gender || "-";
+
+    const marksTable = document.getElementById("marksTable");
+    marksTable.innerHTML = "";
+
+    let total = 0;
+
+    studentResults.forEach(result => {
+
+        const score = Number(result.score);
+        total += score;
+
+        const row = marksTable.insertRow();
+
+        [
+            result.subject,
+            result.exam,
+            score,
+            getGrade(score)
+        ].forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+    });
+
+    const average = total / studentResults.length;
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("average").textContent =
+        average.toFixed(2) + "%";
+
+    document.getElementById("overallGrade").textContent =
+        getGrade(average);
+
+    document.getElementById("status").textContent =
+        average >= 50 ? "Pass" : "Fail";
+
+    report.style.display = "block";
+    message.textContent = "Report generated successfully!";
+}
+</script>
+
+</body>
+</html>
+
+HTML
