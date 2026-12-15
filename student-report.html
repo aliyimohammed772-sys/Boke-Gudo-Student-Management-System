@@ -179,6 +179,134 @@ footer {
 </div>
 
 <script>
+<script>
+const students = JSON.parse(
+    localStorage.getItem("students") || "[]"
+);
+
+const results = JSON.parse(
+    localStorage.getItem("results") || "[]"
+);
+
+const table = document.getElementById("reportTable");
+
+function getGrade(mark) {
+    if (mark >= 90) return "A+";
+    if (mark >= 80) return "A";
+    if (mark >= 70) return "B";
+    if (mark >= 60) return "C";
+    if (mark >= 50) return "D";
+    return "F";
+}
+
+function searchStudent() {
+    const name = document.getElementById(
+        "studentName"
+    ).value.trim().toLowerCase();
+
+    const id = document.getElementById(
+        "studentID"
+    ).value.trim().toLowerCase();
+
+    const filtered = students.filter(student =>
+        (!name || student.name.toLowerCase().includes(name)) &&
+        (!id || String(student.id).toLowerCase() === id)
+    );
+
+    table.innerHTML = "";
+
+    if (filtered.length === 0) {
+        table.innerHTML =
+        '<tr><td colspan="6">Student not found.</td></tr>';
+        return;
+    }
+
+    filtered.forEach(student => {
+        const studentResults = results.filter(result =>
+            String(result.studentId).toLowerCase() ===
+            String(student.id).toLowerCase()
+        );
+
+        if (studentResults.length === 0) {
+            const row = table.insertRow();
+            row.innerHTML = `
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.grade || "-"}</td>
+                <td>-</td>
+                <td>-</td>
+                <td>No Results</td>
+            `;
+            return;
+        }
+
+        const total = studentResults.reduce(
+            (sum, result) => sum + Number(result.score), 0
+        );
+
+        const average = total / studentResults.length;
+        const grade = getGrade(average);
+
+        const row = table.insertRow();
+
+        [
+            student.id,
+            student.name,
+            student.grade || "-",
+            average.toFixed(2) + "%",
+            grade,
+            average >= 50 ? "Pass" : "Fail"
+        ].forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+    });
+}
+
+function loadAllReports() {
+    table.innerHTML = "";
+
+    if (students.length === 0) {
+        table.innerHTML =
+        '<tr><td colspan="6">No registered students.</td></tr>';
+        return;
+    }
+
+    students.forEach(student => {
+        const studentResults = results.filter(result =>
+            String(result.studentId).toLowerCase() ===
+            String(student.id).toLowerCase()
+        );
+
+        const average = studentResults.length
+            ? studentResults.reduce(
+                (sum, result) => sum + Number(result.score), 0
+              ) / studentResults.length
+            : null;
+
+        const row = table.insertRow();
+
+        [
+            student.id,
+            student.name,
+            student.grade || "-",
+            average === null ? "-" : average.toFixed(2) + "%",
+            average === null ? "-" : getGrade(average),
+            average === null ? "No Results" :
+                average >= 50 ? "Pass" : "Fail"
+        ].forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+    });
+}
+
+loadAllReports();
+</script>
+</body>
+</html>
+
+HTML
 function searchStudent() {
     const name = document.getElementById("studentName")
         .value.trim().toLowerCase();
