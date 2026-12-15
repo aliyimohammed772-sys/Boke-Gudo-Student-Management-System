@@ -1,1 +1,273 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Individual Attendance Report</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    background: #123c78;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+h2 {
+    color: #123c78;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 18px;
+    background: #1761b0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #dce9fa;
+    color: #123c78;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #e5efff;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat h3 {
+    color: #123c78;
+}
+
+@media print {
+    .search, .buttons, .back {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="back" href="attendance.html">
+← Back to Attendance
+</a>
+
+<header>
+<h1>Boke Gudo Secondary High School</h1>
+<h2 style="color:white;">Individual Attendance Report</h2>
+<p>Student Attendance Management</p>
+</header>
+
+<div class="card search">
+<h2>Find Student</h2>
+
+<input type="text" id="studentID"
+placeholder="Enter Student ID">
+
+<button onclick="generateReport()">Search</button>
+<p id="message"></p>
+</div>
+
+<div class="card" id="report" style="display:none;">
+
+<h2>Student Information</h2>
+
+<p><strong>Student ID:</strong> <span id="id"></span></p>
+<p><strong>Name:</strong> <span id="name"></span></p>
+<p><strong>Class:</strong> <span id="grade"></span></p>
+
+<h2 style="margin-top:25px;">Attendance Summary</h2>
+
+<div class="stats">
+<div class="stat">
+<h3 id="total">0</h3>
+<p>Total Records</p>
+</div>
+
+<div class="stat">
+<h3 id="present">0</h3>
+<p>Present</p>
+</div>
+
+<div class="stat">
+<h3 id="absent">0</h3>
+<p>Absent</p>
+</div>
+
+<div class="stat">
+<h3 id="late">0</h3>
+<p>Late</p>
+</div>
+</div>
+
+<h2 style="margin-top:25px;">Attendance History</h2>
+
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="attendanceTable"></tbody>
+</table>
+</div>
+
+<h2>Attendance Percentage: <span id="percentage">0%</span></h2>
+
+<div class="buttons">
+<button onclick="window.print()">Print Report</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function generateReport() {
+
+    const studentID = document.getElementById(
+        "studentID"
+    ).value.trim();
+
+    const students = JSON.parse(
+        localStorage.getItem("students") || "[]"
+    );
+
+    const attendance = JSON.parse(
+        localStorage.getItem("attendance") || "[]"
+    );
+
+    const student = students.find(s =>
+        String(s.id).toLowerCase() ===
+        studentID.toLowerCase()
+    );
+
+    const message = document.getElementById("message");
+    const report = document.getElementById("report");
+
+    if (!student) {
+        message.textContent = "Student not found!";
+        report.style.display = "none";
+        return;
+    }
+
+    const records = attendance.filter(a =>
+        String(a.studentId).toLowerCase() ===
+        String(student.id).toLowerCase()
+    );
+
+    document.getElementById("id").textContent = student.id;
+    document.getElementById("name").textContent = student.name;
+    document.getElementById("grade").textContent = student.grade || "-";
+
+    const present = records.filter(a =>
+        String(a.status).toLowerCase() === "present"
+    ).length;
+
+    const absent = records.filter(a =>
+        String(a.status).toLowerCase() === "absent"
+    ).length;
+
+    const late = records.filter(a =>
+        String(a.status).toLowerCase() === "late"
+    ).length;
+
+    document.getElementById("total").textContent = records.length;
+    document.getElementById("present").textContent = present;
+    document.getElementById("absent").textContent = absent;
+    document.getElementById("late").textContent = late;
+
+    const percentage = records.length
+        ? (present / records.length) * 100
+        : 0;
+
+    document.getElementById("percentage").textContent =
+        percentage.toFixed(2) + "%";
+
+    const table = document.getElementById("attendanceTable");
+    table.innerHTML = "";
+
+    if (records.length === 0) {
+        table.innerHTML =
+        '<tr><td colspan="2">No attendance records found.</td></tr>';
+    }
+
+    records.forEach(record => {
+        const row = table.insertRow();
+
+        const dateCell = row.insertCell();
+        dateCell.textContent = record.date || "-";
+
+        const statusCell = row.insertCell();
+        statusCell.textContent = record.status || "-";
+    });
+
+    report.style.display = "block";
+    message.textContent = "Attendance report generated!";
+}
+</script>
+
+</body>
+</html>
 
