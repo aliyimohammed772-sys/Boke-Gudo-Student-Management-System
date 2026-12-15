@@ -1,1 +1,231 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Report | Boke Gudo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    background: #123c78;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #123c78;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+h2 {
+    color: #123c78;
+    margin-bottom: 18px;
+}
+
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 150px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1761b0;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d3d75;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #e5efff;
+    color: #123c78;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Back to Dashboard</a>
+
+<header>
+    <h1>Boke Gudo Secondary High School</h1>
+    <p>Student Academic Report Management</p>
+</header>
+
+<div class="card">
+    <h2>Search Student Report</h2>
+
+    <div class="search">
+        <input type="text" id="studentName"
+        placeholder="Enter student name">
+
+        <input type="text" id="studentID"
+        placeholder="Enter student ID">
+
+        <button onclick="searchStudent()">Search</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Student Academic Report</h2>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Class</th>
+            <th>Average</th>
+            <th>Grade</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody id="reportTable">
+        <tr>
+            <td colspan="6">No student report available yet.</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <br>
+    <button onclick="window.print()">Print Report</button>
+</div>
+
+<footer>
+    <p>© 2026 Boke Gudo Secondary High School</p>
+    <p>Student Management System</p>
+</footer>
+
+</div>
+
+<script>
+function searchStudent() {
+    const name = document.getElementById("studentName")
+        .value.trim().toLowerCase();
+
+    const id = document.getElementById("studentID")
+        .value.trim().toLowerCase();
+
+    const table = document.getElementById("reportTable");
+
+    const records = JSON.parse(
+        localStorage.getItem("studentReports") || "[]"
+    );
+
+    const results = records.filter(student =>
+        (!name || student.name.toLowerCase().includes(name)) &&
+        (!id || student.id.toLowerCase().includes(id))
+    );
+
+    if (results.length === 0) {
+        table.innerHTML =
+        '<tr><td colspan="6">No matching student report found.</td></tr>';
+        return;
+    }
+
+    table.innerHTML = results.map(student => {
+        const average = Number(student.average);
+        const grade = average >= 90 ? "A" :
+                      average >= 80 ? "B" :
+                      average >= 70 ? "C" :
+                      average >= 60 ? "D" : "F";
+
+        return `
+        <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.class || "-"}</td>
+            <td>${average.toFixed(2)}%</td>
+            <td>${grade}</td>
+            <td class="status">
+                ${average >= 50 ? "Pass" : "Needs Improvement"}
+            </td>
+        </tr>`;
+    }).join("");
+}
+</script>
+
+</body>
+</html>
+
+HTML
