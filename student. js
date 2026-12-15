@@ -1,43 +1,58 @@
 JavaScript
 
 const studentForm = document.getElementById("studentForm");
+const message = document.getElementById("message");
 
 if (studentForm) {
     studentForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        const student = {
-            id: document.getElementById("studentId").value,
-            name: document.getElementById("fullName").value,
-            gender: document.getElementById("gender").value,
-            grade: document.getElementById("grade").value,
-            phone: document.getElementById("phone").value,
-            date: document.getElementById("regDate").value
-        };
+        try {
+            const student = {
+                id: document.getElementById("studentId").value.trim(),
+                name: document.getElementById("fullName").value.trim(),
+                gender: document.getElementById("gender").value,
+                grade: document.getElementById("grade").value,
+                phone: document.getElementById("phone").value.trim(),
+                date: document.getElementById("regDate").value
+            };
 
-        let students = JSON.parse(
-            localStorage.getItem("students")
-        ) || [];
+            if (!student.id || !student.name) {
+                message.textContent = "Please enter Student ID and Name.";
+                return;
+            }
 
-        const exists = students.some(s => s.id === student.id);
+            let students = JSON.parse(
+                localStorage.getItem("students") || "[]"
+            );
 
-        if (exists) {
-            document.getElementById("message").textContent =
-                "Student ID already exists!";
-            return;
+            if (!Array.isArray(students)) {
+                students = [];
+            }
+
+            const exists = students.some(
+                s => String(s.id).trim() === student.id
+            );
+
+            if (exists) {
+                message.textContent = "Student ID already exists!";
+                return;
+            }
+
+            students.push(student);
+
+            localStorage.setItem("students", JSON.stringify(students));
+
+            message.textContent = "Student registered successfully!";
+            studentForm.reset();
+
+        } catch (error) {
+            message.textContent = "Error saving student. Please try again.";
+            console.error(error);
         }
-
-        students.push(student);
-
-        localStorage.setItem(
-            "students",
-            JSON.stringify(students)
-        );
-
-        document.getElementById("message").textContent =
-            "Student registered successfully!";
-
-        studentForm.reset();
     });
+} else {
+    console.error("Student registration form not found.");
 }
+
 
