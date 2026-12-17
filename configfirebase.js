@@ -1,15 +1,18 @@
 
+
+    
+
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_STORAGE_BUCKET",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyA3I2v4Nf-biEnuJx7i3cHlnR4-27xG0Lk",
+    authDomain: "boke-gudo-student-manage-496e8.firebaseapp.com",
+    projectId: "boke-gudo-student-manage-496e8",
+    storageBucket: "boke-gudo-student-manage-496e8.firebasestorage.app",
+    messagingSenderId: "1005537236383",
+    appId: "1:1005537236383:web:af55a5746ca0bea381d9aa",
+    measurementId: "G-0KQ99VQCJM"
 };
 
-// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 
-// Initialize Firestore Database
+
 const db = firebase.firestore();
