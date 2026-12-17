@@ -1,4 +1,4 @@
-JavaScript
+
 const studentForm = document.getElementById("studentForm");
 const message = document.getElementById("message");
 
