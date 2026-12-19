@@ -1,27 +1,39 @@
 
-JavaScript
 
-// Dashboard Statistics
 
-function updateDashboard() {
-    const students = JSON.parse(
-        localStorage.getItem("students")
-    ) || [];
+async function updateDashboard() {
+    try {
+        // Get students from Firebase
+        const studentSnapshot = await db
+            .collection("students").get();
 
-    const teachers = JSON.parse(
-        localStorage.getItem("teachers")
-    ) || [];
+        // Get teachers from Firebase
+        const teacherSnapshot = await db
+            .collection("teachers").get();
 
-    const fees = students.length * 600;
+        // Display statistics
+        document.getElementById("totalStudents")
+            .textContent = studentSnapshot.size;
 
-    document.getElementById("totalStudents").textContent =
-        students.length;
+        document.getElementById("totalTeachers")
+            .textContent = teacherSnapshot.size;
 
-    document.getElementById("totalTeachers").textContent =
-        teachers.length;
+        // Display estimated registration fees
+        const totalFees = studentSnapshot.size * 600;
 
-    document.getElementById("totalFees").textContent =
-        fees + " ETB";
+        document.getElementById("totalFees")
+            .textContent = totalFees.toLocaleString() + " ETB";
+
+    } catch (error) {
+        console.error("Dashboard Error:", error);
+        document.getElementById("totalStudents")
+            .textContent = "Error";
+        document.getElementById("totalTeachers")
+            .textContent = "Error";
+    }
 }
 
-document.addEventListener("DOMContentLoaded", updateDashboard);
+document.addEventListener("DOMContentLoaded", function() {
+    updateDashboard();
+});
+
