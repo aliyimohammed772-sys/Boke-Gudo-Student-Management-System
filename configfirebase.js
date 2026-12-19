@@ -1,9 +1,7 @@
 
 
-    
-
 const firebaseConfig = {
-    apiKey: "AIzaSyA3I2v4Nf-biEnuJx7i3cHlnR4-27xG0Lk",
+    apiKey: "YOUR_EXISTING_API_KEY",
     authDomain: "boke-gudo-student-manage-496e8.firebaseapp.com",
     projectId: "boke-gudo-student-manage-496e8",
     storageBucket: "boke-gudo-student-manage-496e8.firebasestorage.app",
@@ -14,5 +12,5 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
+window.db = firebase.firestore();
 
-const db = firebase.firestore();
