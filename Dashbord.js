@@ -3,22 +3,22 @@
 
 async function updateDashboard() {
     try {
-        // Get students from Firebase
+        
         const studentSnapshot = await db
             .collection("students").get();
 
-        // Get teachers from Firebase
+        
         const teacherSnapshot = await db
             .collection("teachers").get();
 
-        // Display statistics
+        
         document.getElementById("totalStudents")
             .textContent = studentSnapshot.size;
 
         document.getElementById("totalTeachers")
             .textContent = teacherSnapshot.size;
 
-        // Display estimated registration fees
+        
         const totalFees = studentSnapshot.size * 600;
 
         document.getElementById("totalFees")
