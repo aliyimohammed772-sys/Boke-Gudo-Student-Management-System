@@ -87,6 +87,21 @@ firebase.auth().onAuthStateChanged(function(user) {
 
 HTML
 <script>
+HTML
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script src="configfirebase.js"></script>
+
+<script>
+firebase.auth().onAuthStateChanged(function(user) {
+    if (!user) {
+        window.location.href = "admin-login.html";
+    }
+});
+
 document.getElementById("logoutBtn").addEventListener("click", function() {
     firebase.auth().signOut().then(function() {
         window.location.href = "admin-login.html";
@@ -94,7 +109,13 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
         alert("Logout failed: " + error.message);
     });
 });
-</script>/script> Connect dashboard statistics to Firebase Firestore
+</script>
+
+<script src="Dashbord.js"></script>
+
+</body>
+</html>
+
 </body>
 </html>
 
