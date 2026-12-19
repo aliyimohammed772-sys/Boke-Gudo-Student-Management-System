@@ -1,130 +1,93 @@
 CSS
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+/* ===== BOKE GUDO LOGIN DESIGN ===== */
 
-body {
-    background: #f0f4f8;
-    display: flex;
-    color: #243447;
-}
-
-.sidebar {
-    width: 240px;
+.login-page {
     min-height: 100vh;
-    background: #123b70;
-    color: white;
-    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #0b2545, #1769aa);
 }
 
-.sidebar h2 {
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 28px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.login-container h1 {
     text-align: center;
+    color: #123b70;
     margin-bottom: 8px;
 }
 
-.sidebar p {
+.login-container p {
     text-align: center;
-    margin-bottom: 35px;
-    color: #cbdaf0;
-}
-
-.sidebar a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 15px;
-    margin: 8px 0;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.sidebar a:hover {
-    background: #2675c8;
-}
-
-.main {
-    flex: 1;
-    padding: 30px;
-    min-width: 0;
-}
-
-header {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
+    color: #68778a;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px #00000010;
 }
 
-header h1 {
-    color: #123b70;
-    margin-bottom: 8px;
+.login-container label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #26364a;
+    font-weight: 600;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    border-left: 5px solid #2675c8;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.card h3 {
-    color: #66788a;
+.login-container input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
     font-size: 16px;
+    outline: none;
+    background: #f8fafc;
 }
 
-.card h2 {
-    color: #123b70;
+.login-container input:focus {
+    border-color: #1769aa;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+.login-container button {
+    width: 100%;
+    height: 48px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 9px;
+    background: #1769aa;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #0b477e;
+}
+
+#message {
     margin-top: 15px;
-}
-
-.welcome {
-    background: white;
-    padding: 30px;
-    margin-top: 30px;
-    border-radius: 12px;
-    line-height: 1.8;
-}
-
-.welcome h2 {
-    color: #123b70;
-    margin-bottom: 10px;
-}
-
-footer {
     text-align: center;
-    margin-top: 40px;
-    color: #66788a;
+    color: #d32f2f;
+    overflow-wrap: anywhere;
 }
 
-@media (max-width: 650px) {
-    body {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
-    }
-
-    .sidebar p {
-        margin-bottom: 15px;
-    }
-
-    .main {
-        padding: 15px;
+@media (max-width: 480px) {
+    .login-container {
+        padding: 28px 20px;
     }
 }
+
 
