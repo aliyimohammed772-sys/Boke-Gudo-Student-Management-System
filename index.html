@@ -84,7 +84,17 @@ firebase.auth().onAuthStateChanged(function(user) {
         window.location.href = "admin-login.html";
     }
 });
-</script> Connect dashboard statistics to Firebase Firestore
+
+HTML
+<script>
+document.getElementById("logoutBtn").addEventListener("click", function() {
+    firebase.auth().signOut().then(function() {
+        window.location.href = "admin-login.html";
+    }).catch(function(error) {
+        alert("Logout failed: " + error.message);
+    });
+});
+</script>/script> Connect dashboard statistics to Firebase Firestore
 </body>
 </html>
 
