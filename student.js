@@ -19,7 +19,8 @@ studentForm.addEventListener("submit", async function(event) {
     };
 
     try {
-        await db.collection("students").add(student);
+        
+await window.db.collection("students").add(student);
 
         message.textContent = "Student registered successfully!";
         message.style.color = "green";
