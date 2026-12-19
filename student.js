@@ -1,4 +1,6 @@
 
+
+
 const studentForm = document.getElementById("studentForm");
 const message = document.getElementById("message");
 
@@ -9,7 +11,10 @@ studentForm.addEventListener("submit", async function(event) {
         id: document.getElementById("studentId").value.trim(),
         name: document.getElementById("fullName").value.trim(),
         email: document.getElementById("email").value.trim(),
-        className: document.getElementById("className").value.trim(),
+        gender: document.getElementById("gender").value,
+        grade: document.getElementById("grade").value,
+        phone: document.getElementById("phone").value.trim(),
+        registrationDate: document.getElementById("regDate").value,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
     };
 
