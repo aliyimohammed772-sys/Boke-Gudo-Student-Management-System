@@ -1,36 +1,57 @@
 
 
-
 const studentForm = document.getElementById("studentForm");
 const message = document.getElementById("message");
 
-studentForm.addEventListener("submit", async function(event) {
+studentForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const student = {
-        id: document.getElementById("studentId").value.trim(),
-        name: document.getElementById("fullName").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        gender: document.getElementById("gender").value,
-        grade: document.getElementById("grade").value,
-        phone: document.getElementById("phone").value.trim(),
-        registrationDate: document.getElementById("regDate").value,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
+    const submitButton = studentForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const grade = document.getElementById("grade").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!fullName || !email || !grade || !phone) {
+        message.textContent = "Please complete all fields.";
+        return;
+    }
 
     try {
-        
-await window.db.collection("students").add(student);
+        submitButton.disabled = true;
+        message.textContent = "Registering student...";
 
-        message.textContent = "Student registered successfully!";
-        message.style.color = "green";
+        if (!window.db) {
+            throw new Error("Firebase database is not connected.");
+        }
+
+        const studentData = {
+            fullName: fullName,
+            email: email,
+            grade: grade,
+            phone: phone,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        const result = await window.db
+            .collection("students")
+            .add(studentData);
+
+        message.textContent =
+            "Student registered successfully! ID: " + result.id;
 
         studentForm.reset();
 
     } catch (error) {
-        console.error("Firebase Error:", error);
+        console.error("Registration error:", error);
         message.textContent = "Registration failed: " + error.message;
-        message.style.color = "red";
+
+    } finally {
+        submitButton.disabled = false;
     }
 });
+
 
