@@ -1,5 +1,6 @@
 
 
+
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
 
@@ -10,6 +11,12 @@ loginForm.addEventListener("submit", async function(event) {
     const password = document.getElementById("password").value;
 
     try {
+        message.textContent = "Signing in...";
+
+        await firebase.auth().setPersistence(
+            firebase.auth.Auth.Persistence.LOCAL
+        );
+
         await firebase.auth().signInWithEmailAndPassword(
             email,
             password
@@ -18,12 +25,12 @@ loginForm.addEventListener("submit", async function(event) {
         message.textContent = "Login successful!";
         message.style.color = "green";
 
-        window.location.href = "index.html";
+        window.location.replace("index.html");
 
     } catch (error) {
         console.error("Login Error:", error);
 
-        message.textContent = "Login failed. Check your email and password.";
+        message.textContent = error.message;
         message.style.color = "red";
     }
 });
