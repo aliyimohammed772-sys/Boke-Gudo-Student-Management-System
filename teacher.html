@@ -1,14 +1,14 @@
 
-HTML
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Teacher Management - Boke Gudo School</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
@@ -17,27 +17,28 @@ HTML
 </header>
 
 <main class="registration">
+
     <h2>Register New Teacher</h2>
 
     <form id="teacherForm">
 
-        <label>Teacher ID</label>
+        <label for="teacherId">Teacher ID</label>
         <input type="text" id="teacherId" required>
 
-        <label>Full Name</label>
+        <label for="teacherName">Full Name</label>
         <input type="text" id="teacherName" required>
 
-        <label>Gender</label>
+        <label for="teacherGender">Gender</label>
         <select id="teacherGender" required>
             <option value="">Select Gender</option>
-            <option>Male</option>
-            <option>Female</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
         </select>
 
-        <label>Subject</label>
+        <label for="subject">Subject</label>
         <input type="text" id="subject" required>
 
-        <label>Phone Number</label>
+        <label for="teacherPhone">Phone Number</label>
         <input type="tel" id="teacherPhone" required>
 
         <button type="submit">Register Teacher</button>
@@ -45,8 +46,17 @@ HTML
     </form>
 
     <p id="teacherMessage"></p>
+
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="configfirebase.js"></script>
 <script src="teachers.js"></script>
+
 </body>
 </html>
+
+HTML
