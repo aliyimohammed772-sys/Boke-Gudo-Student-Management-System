@@ -3,8 +3,30 @@
 const teacherForm = document.getElementById("teacherForm");
 const teacherMessage = document.getElementById("teacherMessage");
 
-teacherForm.addEventListener("submit", async function(event) {
+const auth = firebase.auth();
+const db = window.db;
 
+let currentUser = null;
+
+// Wait until Firebase checks the login session
+auth.onAuthStateChanged(function(user) {
+    currentUser = user;
+
+    if (!user) {
+        showMessage("Please log in as administrator first.", "red");
+    } else {
+        showMessage("Administrator connected. Ready to register.", "green");
+    }
+});
+
+function showMessage(message, color) {
+    teacherMessage.textContent = message;
+    teacherMessage.style.color = color;
+    teacherMessage.style.fontWeight = "bold";
+    teacherMessage.style.marginTop = "15px";
+}
+
+teacherForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const submitButton = teacherForm.querySelector(
@@ -18,21 +40,31 @@ teacherForm.addEventListener("submit", async function(event) {
     const phone = document.getElementById("teacherPhone").value.trim();
 
     if (!teacherId || !name || !gender || !subject || !phone) {
-        teacherMessage.textContent = "Please complete all fields.";
+        showMessage("Please complete all fields.", "red");
+        return;
+    }
+
+    if (!db) {
+        showMessage("Firebase database is not connected.", "red");
+        return;
+    }
+
+    if (!currentUser) {
+        showMessage("Please wait for login verification or log in again.", "red");
         return;
     }
 
     try {
-
         submitButton.disabled = true;
-        teacherMessage.textContent = "Registering teacher...";
+        showMessage("Registering teacher...", "blue");
 
-        if (!window.db) {
-            throw new Error("Firebase database is not connected.");
-        }
+        const teacherRef = db.collection("teachers").doc(teacherId);
 
-        if (!firebase.auth().currentUser) {
-            throw new Error("Please log in as administrator first.");
+        const existingTeacher = await teacherRef.get();
+
+        if (existingTeacher.exists) {
+            showMessage("This Teacher ID already exists!", "red");
+            return;
         }
 
         const teacherData = {
@@ -44,36 +76,20 @@ teacherForm.addEventListener("submit", async function(event) {
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         };
 
-        const teacherRef = window.db
-            .collection("teachers")
-            .doc(teacherId);
-
-        const existingTeacher = await teacherRef.get();
-
-        if (existingTeacher.exists) {
-            teacherMessage.textContent = "Teacher ID already exists!";
-            return;
-        }
-
         await teacherRef.set(teacherData);
 
-        teacherMessage.textContent =
-            "Teacher registered successfully!";
+        showMessage("Teacher registered successfully!", "green");
 
         teacherForm.reset();
 
     } catch (error) {
-
         console.error("Teacher registration error:", error);
 
-        teacherMessage.textContent =
-            "Registration failed: " + error.message;
+        showMessage("Registration failed: " + error.message, "red");
 
     } finally {
-
         submitButton.disabled = false;
-
     }
-
 });
+
 
