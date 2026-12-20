@@ -10,10 +10,12 @@ const firebaseConfig = {
     measurementId: "G-3S3V4H8HMS"
 };
 
+
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
+window.auth = firebase.auth();
 window.db = firebase.firestore();
 
 
