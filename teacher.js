@@ -3,7 +3,8 @@
 const teacherForm = document.getElementById("teacherForm");
 const teacherMessage = document.getElementById("teacherMessage");
 
-const auth = firebase.auth();
+
+const auth = window.auth;
 const db = window.db;
 
 let currentUser = null;
