@@ -145,5 +145,70 @@
         font-size: 24px;
     }
 }
+CSS
+
+/* Teacher Registration Form */
+
+.registration {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.registration h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.registration button {
+    width: 100%;
+    padding: 13px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.registration button:hover {
+    background: #0d4778;
+}
+
+#teacherMessage {
+    text-align: center;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .registration {
+        margin: 15px;
+        padding: 18px;
+    }
+}
 
 
