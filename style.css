@@ -211,4 +211,40 @@ CSS
     }
 }
 
+CSS
+
+/* Final Teacher Form Improvements */
+
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    background: #f8fafc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.registration button {
+    width: 100%;
+    padding: 15px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.registration button:hover {
+    background: #0d4778;
+}
+
+.registration input:focus,
+.registration select:focus {
+    outline: 2px solid #1769aa;
+    border-color: #1769aa;
+}
 
