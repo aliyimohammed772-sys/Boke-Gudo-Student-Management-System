@@ -1,4 +1,4 @@
-HTML
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,98 +6,255 @@ HTML
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Boke Gudo School Dashboard</title>
+    <title>Boke Gudo | School Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="sidebar">
-    <h1>BOKE GUDO</h1>
-    <p>School Management</p>
+<div class="dashboard-container">
 
-    <button id="logoutBtn">Logout</button>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-    <nav class="main-nav">
-        <a href="index.html">Dashboard</a>
-        <a href="student.html">Register Student</a>
-        <a href="student-list.html">Student List</a>
-        <a href="teacher.html">Register Teacher</a>
-        <a href="teacher-list.html">Teacher List</a>
-        <a href="attendance.html">Attendance</a>
-        <a href="attendance-report.html">Attendance Report</a>
-        <a href="individual-attendance.html">
-            Individual Attendance
-        </a>
-        <a href="result.html">Results Management</a>
-        <a href="fees.html">Fees Management</a>
-        <a href="student-report.html">Student Report</a>
-        <a href="individual-report.html">
-            Individual Student Report
-        </a>
-    </nav>
+        <div class="brand">
+            <h1>BOKE GUDO</h1>
+            <p>SECONDARY SCHOOL</p>
+            <span>Management System</span>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav class="main-nav">
+
+                <a href="index.html" class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="student.html">
+                    <span>＋</span> Register Student
+                </a>
+
+                <a href="student-list.html">
+                    <span>♙</span> Student List
+                </a>
+
+                <a href="teacher.html">
+                    <span>＋</span> Register Teacher
+                </a>
+
+                <a href="teacher-list.html">
+                    <span>♟</span> Teacher List
+                </a>
+
+                <p class="menu-title">ACADEMIC</p>
+
+                <a href="attendance.html">
+                    <span>✓</span> Attendance
+                </a>
+
+                <a href="attendance-report.html">
+                    <span>▤</span> Attendance Report
+                </a>
+
+                <a href="individual-attendance.html">
+                    <span>◷</span> Individual Attendance
+                </a>
+
+                <a href="result.html">
+                    <span>▣</span> Results Management
+                </a>
+
+                <p class="menu-title">FINANCE & REPORTS</p>
+
+                <a href="fees.html">
+                    <span>ETB</span> Fees Management
+                </a>
+
+                <a href="student-report.html">
+                    <span>▤</span> Student Report
+                </a>
+
+                <a href="individual-report.html">
+                    <span>▤</span> Individual Student Report
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Administrator Panel</p>
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back, Administrator.</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                School Management System
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div>
+                <h2>Welcome to Boke Gudo Secondary School</h2>
+
+                <p>
+                    Manage your students, teachers, attendance,
+                    examination results and school finances
+                    from one centralized platform.
+                </p>
+            </div>
+
+            <div class="welcome-year">
+                <span>ACADEMIC GRADES</span>
+                <h2>9 - 12</h2>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>School Statistics</h2>
+                <p>Overview of school records</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card student-card">
+                    <div class="card-icon">♙</div>
+                    <h3>Total Students</h3>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="card teacher-card">
+                    <div class="card-icon">♟</div>
+                    <h3>Total Teachers</h3>
+                    <h2 id="totalTeachers">0</h2>
+                    <p>Registered teachers</p>
+                </div>
+
+                <div class="card fee-card">
+                    <div class="card-icon">ETB</div>
+                    <h3>Registration Fee</h3>
+                    <h2>600 ETB</h2>
+                    <p>Per student</p>
+                </div>
+
+                <div class="card collection-card">
+                    <div class="card-icon">₿</div>
+                    <h3>Total Fees Collected</h3>
+                    <h2 id="totalFees">0 ETB</h2>
+                    <p>Recorded payments</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Quick Actions</h2>
+                <p>Access important school operations</p>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="student.html" class="action-card">
+                    <span>＋</span>
+                    <div>
+                        <h3>Register Student</h3>
+                        <p>Add a new student</p>
+                    </div>
+                </a>
+
+                <a href="teacher.html" class="action-card">
+                    <span>＋</span>
+                    <div>
+                        <h3>Register Teacher</h3>
+                        <p>Add a new teacher</p>
+                    </div>
+                </a>
+
+                <a href="attendance.html" class="action-card">
+                    <span>✓</span>
+                    <div>
+                        <h3>Take Attendance</h3>
+                        <p>Manage student attendance</p>
+                    </div>
+                </a>
+
+                <a href="result.html" class="action-card">
+                    <span>▣</span>
+                    <div>
+                        <h3>Manage Results</h3>
+                        <p>Manage examination records</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>
+                © 2026 Boke Gudo Secondary School.
+                All Rights Reserved.
+            </p>
+            <span>School Management System</span>
+        </footer>
+
+    </main>
+
 </div>
 
-<main class="main">
 
-    <header>
-        <h2>School Dashboard</h2>
-        <p>Welcome to Boke Gudo Secondary School</p>
-    </header>
-
-    <section class="cards">
-
-        <div class="card">
-            <h3>Total Students</h3>
-            <h2 id="totalStudents">0</h2>
-        </div>
-
-        <div class="card">
-            <h3>Total Teachers</h3>
-            <h2 id="totalTeachers">0</h2>
-        </div>
-
-        <div class="card">
-            <h3>Registration Fee</h3>
-            <h2>600 ETB</h2>
-        </div>
-
-        <div class="card">
-            <h3>Total Fees Collected</h3>
-            <h2 id="totalFees">0 ETB</h2>
-        </div>
-
-        <div class="card">
-            <h3>Grades</h3>
-            <h2>9 - 12</h2>
-        </div>
-
-    </section>
-
-    <section class="welcome">
-        <h2>Welcome to Our School System</h2>
-        <p>
-            Manage student registration, school fees,
-            attendance and examination results
-            from one platform.
-        </p>
-    </section>
-
-    <footer>
-        <p>© 2026 Boke Gudo Secondary School</p>
-    </footer>
-
-</main>
-
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
 <script src="configfirebase.js"></script>
+
 <script src="Dashbord.js"></script>
 
 </body>
 </html>
+
+HTML
+
+    
 
 
 
